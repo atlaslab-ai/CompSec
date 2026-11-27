@@ -9,7 +9,6 @@ hide_from_announcments: true
 
 **Topic:** Access Control Matrix and Foundational Results
 
-**Time:** 13:30–15:00 (Iran time)
 
 **Overview:** Rights transfer analysis, theft, conspiracy, and applications to security reasoning.
 

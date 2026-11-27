@@ -9,7 +9,6 @@ hide_from_announcments: true
 
 **Topic:** Security Policies
 
-**Time:** 07:45–09:15 (Iran time)
 
 **Overview:** Discretionary, mandatory, and role-based control as policy choices.
 

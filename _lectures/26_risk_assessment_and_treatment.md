@@ -9,7 +9,6 @@ hide_from_announcments: true
 
 **Topic:** Security Management
 
-**Time:** 07:45–09:15 (Iran time)
 
 **Overview:** Risk identification, likelihood and impact, assessment, and treatment options.
 

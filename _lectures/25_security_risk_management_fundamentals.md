@@ -9,7 +9,6 @@ hide_from_announcments: true
 
 **Topic:** Security Management
 
-**Time:** 07:45–09:15 (Iran time)
 
 **Overview:** Security governance, assets, threats, controls, and the risk-management process.
 

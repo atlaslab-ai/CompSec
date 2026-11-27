@@ -9,7 +9,6 @@ hide_from_announcments: true
 
 **Topic:** Assurance
 
-**Time:** 13:30–15:00 (Iran time)
 
 **Overview:** Assurance in specification, design, implementation, and operations.
 

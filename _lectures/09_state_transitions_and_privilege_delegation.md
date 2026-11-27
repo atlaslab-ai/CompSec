@@ -9,7 +9,6 @@ hide_from_announcments: true
 
 **Topic:** Access Control Matrix and Foundational Results
 
-**Time:** 13:30–15:00 (Iran time)
 
 **Overview:** Commands that modify rights, copying, ownership, and attenuation of privilege.
 

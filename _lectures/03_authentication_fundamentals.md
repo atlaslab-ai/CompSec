@@ -9,7 +9,6 @@ hide_from_announcments: true
 
 **Topic:** User Authentication
 
-**Time:** 13:30–15:00 (Iran time)
 
 **Overview:** Identification versus authentication; authentication factors and adversary models.
 

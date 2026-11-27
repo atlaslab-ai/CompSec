@@ -9,7 +9,6 @@ hide_from_announcments: true
 
 **Topic:** Trusted Computing
 
-**Time:** 13:30–15:00 (Iran time)
 
 **Overview:** Trusted Platform Module concepts, secure/measured boot, and remote attestation.
 

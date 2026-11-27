@@ -9,7 +9,6 @@ hide_from_announcments: true
 
 **Topic:** Integrity Policies
 
-**Time:** 07:45–09:15 (Iran time)
 
 **Overview:** Low-water-mark, ring policy, Lipner model, and policy comparisons.
 

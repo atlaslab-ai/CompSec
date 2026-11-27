@@ -9,7 +9,6 @@ hide_from_announcments: true
 
 **Topic:** Introduction
 
-**Time:** 07:45–09:15 (Iran time)
 
 **Overview:** CIA triad, assets, vulnerabilities, threats, attacks, and security goals.
 

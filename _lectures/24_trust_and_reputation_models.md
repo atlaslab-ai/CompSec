@@ -9,7 +9,6 @@ hide_from_announcments: true
 
 **Topic:** Integrity Policies
 
-**Time:** 13:30–15:00 (Iran time)
 
 **Overview:** Policy-based trust and reputation-based trust in security systems.
 

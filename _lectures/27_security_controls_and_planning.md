@@ -9,7 +9,6 @@ hide_from_announcments: true
 
 **Topic:** Security Management
 
-**Time:** 13:30–15:00 (Iran time)
 
 **Overview:** Safeguards, implementation priorities, security plans, and operational procedures.
 

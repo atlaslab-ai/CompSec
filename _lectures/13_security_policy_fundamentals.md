@@ -9,7 +9,6 @@ hide_from_announcments: true
 
 **Topic:** Security Policies
 
-**Time:** 07:45–09:15 (Iran time)
 
 **Overview:** Purpose, types, scope, and the relationship between policy and mechanism.
 

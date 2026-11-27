@@ -9,7 +9,6 @@ hide_from_announcments: true
 
 **Topic:** Access Control Matrix and Foundational Results
 
-**Time:** 07:45–09:15 (Iran time)
 
 **Overview:** Access control matrices, rights interpretation, and practical access checks.
 

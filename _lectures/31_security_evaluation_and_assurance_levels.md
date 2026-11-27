@@ -9,7 +9,6 @@ hide_from_announcments: true
 
 **Topic:** Assurance
 
-**Time:** 07:45–09:15 (Iran time)
 
 **Overview:** Evaluation criteria, assurance evidence, Common Criteria, and evaluation levels.
 

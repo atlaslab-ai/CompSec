@@ -9,7 +9,6 @@ hide_from_announcments: true
 
 **Topic:** Confidentiality Policies
 
-**Time:** 07:45–09:15 (Iran time)
 
 **Overview:** Strong and weak tranquility, label changes, and declassification principles.
 

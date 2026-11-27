@@ -9,7 +9,6 @@ hide_from_announcments: true
 
 **Topic:** Integrity Policies
 
-**Time:** 07:45–09:15 (Iran time)
 
 **Overview:** Well-formed transactions, separation of duty, and integrity verification.
 

@@ -10,7 +10,6 @@
                 {% elsif extra.date %}
                     <strong>{{ extra.date | date: '%m/%d/%Y' }}</strong>
                     <br />{{ extra.date | date: '%A' }}
-                    {% if extra.start_time %}<br />{{ extra.start_time }}–{{ extra.end_time }}{% endif %}
                 {% else %}
                     TBA
                 {% endif %}

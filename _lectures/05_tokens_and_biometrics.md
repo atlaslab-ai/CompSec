@@ -9,7 +9,6 @@ hide_from_announcments: true
 
 **Topic:** User Authentication
 
-**Time:** 07:45–09:15 (Iran time)
 
 **Overview:** Hardware and software tokens, one-time passwords, biometric accuracy and security trade-offs.
 

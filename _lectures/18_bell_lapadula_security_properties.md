@@ -9,7 +9,6 @@ hide_from_announcments: true
 
 **Topic:** Confidentiality Policies
 
-**Time:** 13:30–15:00 (Iran time)
 
 **Overview:** Simple-security and star properties; permitted information flows.
 

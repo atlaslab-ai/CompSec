@@ -9,7 +9,6 @@ hide_from_announcments: true
 
 **Topic:** Security Policies
 
-**Time:** 13:30–15:00 (Iran time)
 
 **Overview:** High-level and low-level policy languages, enforcement and consistency.
 

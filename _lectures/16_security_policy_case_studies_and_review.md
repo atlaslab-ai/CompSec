@@ -9,7 +9,6 @@ hide_from_announcments: true
 
 **Topic:** Security Policies
 
-**Time:** 07:45–09:15 (Iran time)
 
 **Overview:** Realistic policy examples, precision, trust, and review of pre-midterm material.
 

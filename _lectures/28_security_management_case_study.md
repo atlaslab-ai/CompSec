@@ -9,7 +9,6 @@ hide_from_announcments: true
 
 **Topic:** Security Management
 
-**Time:** 07:45–09:15 (Iran time)
 
 **Overview:** Integrating risk assessment, controls, and follow-up into an organizational security plan.
 

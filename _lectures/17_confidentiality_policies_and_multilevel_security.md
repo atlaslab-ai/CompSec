@@ -9,7 +9,6 @@ hide_from_announcments: true
 
 **Topic:** Confidentiality Policies
 
-**Time:** 07:45–09:15 (Iran time)
 
 **Overview:** Confidentiality objectives, security labels, and Bell–LaPadula intuition.
 
