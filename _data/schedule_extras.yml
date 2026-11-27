@@ -35,7 +35,14 @@
 - after_session: '16'
   type: assignment
   category: Assignment
-  title: Assignment
+  title: 'Assignment 2 — Released'
+  date: '2026-11-27'
+  material_url: /assets/assignments/Computer_Security_ASG2.pdf
+- type: assignment
+  category: Assignment
+  title: Assignment 2
+  due: '2026-12-07'
+  material_url: /assets/assignments/Computer_Security_ASG2.pdf
 - after_session: '16'
   type: event
   category: Exam
