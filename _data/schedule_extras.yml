@@ -24,7 +24,14 @@
 - after_session: '12'
   type: assignment
   category: Hands-on
-  title: Hands-on
+  title: 'Kubernetes Goat Lab — Released'
+  date: '2026-11-27'
+  material_url: '/laboratory/#kubernetes-goat-rbac'
+- type: assignment
+  category: Hands-on
+  title: Kubernetes Goat Lab
+  due: '2026-12-07'
+  material_url: '/laboratory/#kubernetes-goat-rbac'
 - after_session: '16'
   type: assignment
   category: Assignment
