@@ -1,0 +1,164 @@
+---
+layout: false
+title: "Hands-on 03 · The Classified Data Lab"
+permalink: /assignments/03_hands_on_classified_data_lab/
+---
+<!doctype html>
+<html lang="en"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="referrer" content="no-referrer">
+<title>Hands-on 03 · The Classified Data Lab | Computer Security</title>
+<link rel="stylesheet" href="{{ '/assets/assignments/classified-data/assignment.css' | relative_url }}">
+</head><body>
+<a class="skip" href="#brief">Skip to mission</a>
+<div class="mobile"><button aria-expanded="false" aria-controls="contents" id="menu"><svg aria-hidden="true" class="ico ic-menu" viewBox="0 0 24 24"><path d="M3 5h18M3 12h18M3 19h18"/></svg> Contents</button><span>Hands-on 03</span></div>
+<div id="shade" hidden></div>
+<aside id="contents" aria-label="Assignment contents">
+<div class="side-top"><a href="{{ '/laboratory/' | relative_url }}"><svg aria-hidden="true" class="ico ic-back" viewBox="0 0 24 24"><path d="M20 12H4m7-7-7 7 7 7"/></svg> Laboratories</a><button id="theme" title="Switch theme" aria-label="Dark mode" aria-pressed="false"><svg aria-hidden="true" class="ico ic-moon" viewBox="0 0 24 24"><path d="M20.5 14A9 9 0 0 1 10 3a9 9 0 1 0 10.5 11Z"/></svg><svg aria-hidden="true" class="ico ic-sun" viewBox="0 0 24 24"><path d="M17 12a5 5 0 1 1-10 0 5 5 0 0 1 10 0ZM12 2v2m0 16v2M2 12h2m16 0h2M5 5l1 1m12 12 1 1M5 19l1-1M18 6l1-1"/></svg></button></div>
+<div class="identity"><small>Hands-on 03</small><strong>The Classified<br>Data Lab</strong></div>
+<nav>
+<a href="#brief"><svg aria-hidden="true" class="ico ic-flag" viewBox="0 0 24 24"><path d="M5 21V4q3-2 7 0t7 0v10q-3 2-7 0t-7 0"/></svg>Your mission</a><a href="#start"><svg aria-hidden="true" class="ico ic-terminal" viewBox="0 0 24 24"><path d="M4 4h16q2 0 2 2v12q0 2-2 2H4q-2 0-2-2V6q0-2 2-2Zm3 5 3 3-3 3m6 0h4"/></svg>Environment setup</a><a href="#rules"><svg aria-hidden="true" class="ico ic-policy" viewBox="0 0 24 24"><path d="m12 2 8 3v6q0 7-8 11-8-4-8-11V5ZM8 11l3 3 5-5"/></svg>Security directive</a><a href="#compare"><svg aria-hidden="true" class="ico ic-layers" viewBox="0 0 24 24"><path d="m12 3 10 5-10 5L2 8Zm-10 9 10 5 10-5M2 16l10 5 10-5"/></svg>Compare labels</a>
+<div class="divider">Tasks</div><a href="#task-1"><svg aria-hidden="true" class="ico ic-find" viewBox="0 0 24 24"><path d="M18 10.5a7.5 7.5 0 1 1-15 0 7.5 7.5 0 1 1 15 0ZM16 16l5 5M8 10.5h5m-2.5-2.5v5"/></svg>First decision</a><a href="#task-2"><svg aria-hidden="true" class="ico ic-lock" viewBox="0 0 24 24"><path d="M6 10h12q2 0 2 2v7q0 2-2 2H6q-2 0-2-2v-7q0-2 2-2Zm1 0V7a5 5 0 0 1 10 0v3m-5 4v3"/></svg>Access modes</a><a href="#task-3"><svg aria-hidden="true" class="ico ic-flow" viewBox="0 0 24 24"><path d="M3 3h6v5H3zM15 3h6v5h-6zM9 16h6v5H9zM6 8v4h12V8m-6 4v4"/></svg>Report lineage</a><a href="#task-4"><svg aria-hidden="true" class="ico ic-release" viewBox="0 0 24 24"><path d="M13 21H5a2 2 0 0 1-2-2V5q0-2 2-2h7l5 5v3m-6-8v6h6M7 13h4m-4 4h2m4 0 3 3 6-7"/></svg>Release review</a><a href="#task-5"><svg aria-hidden="true" class="ico ic-clock" viewBox="0 0 24 24"><path d="M3 11a9 9 0 1 1 2 7M3 5v6h6m3-4v5l4 2"/></svg>Day two</a><a href="#task-6"><svg aria-hidden="true" class="ico ic-test" viewBox="0 0 24 24"><path d="M9 5h12m-12 7h12M9 19h12M2 5l1.5 1.5L6 3m-4 9 1.5 1.5L6 10m-4 9 1.5 1.5L6 17"/></svg>Verification</a>
+<div class="divider">Resources</div>
+<a href="#api"><svg aria-hidden="true" class="ico ic-code" viewBox="0 0 24 24"><path d="m7 7-5 5 5 5m10-10 5 5-5 5M14 4l-4 16"/></svg>HTTP reference</a><a href="#submit"><svg aria-hidden="true" class="ico ic-box" viewBox="0 0 24 24"><path d="m3 7 9-5 9 5v10l-9 5-9-5zM3 7l9 5 9-5m-9 5v10M7.5 4.5l9 5"/></svg>Submission</a>
+</nav></aside>
+<main>
+<div class="hero">
+<div class="hero-text"><div class="kicker">Computer Security <span>/</span> Hands-on 03</div>
+<h1>The Classified Data <em>Lab</em></h1>
+<div class="tags"><span>Bell–LaPadula</span><span>Information flow</span><span>Declassification</span></div></div>
+<svg class="art" viewBox="0 0 420 254" fill="none" aria-hidden="true">
+<defs>
+ <linearGradient id="base" x1="0" y1="0" x2=".9" y2="1"><stop stop-color="#28696b"/><stop offset="1" stop-color="#102e40"/></linearGradient>
+ <linearGradient id="glass" x1="0" y1="1" x2="1" y2=".2"><stop stop-color="#48b794"/><stop offset=".55" stop-color="#a2efc9"/><stop offset="1" stop-color="#eafff5"/></linearGradient>
+ <linearGradient id="edge"><stop stop-color="#178372"/><stop offset=".49" stop-color="#1a947d"/><stop offset=".5" stop-color="#106551"/><stop offset="1" stop-color="#1a8770"/></linearGradient>
+ <path id="tile" d="M-103 -4 -8 -53Q0 -57 8 -53L103 -4Q111 0 103 4L8 53Q0 57 -8 53L-103 4Q-111 0 -103 -4Z"/>
+ <g id="slab"><use href="#tile" y="6" fill="url(#edge)" stroke="#16685d"/><use href="#tile" fill="url(#glass)" stroke="#2b967e"/>
+ <use href="#tile" transform="scale(.88)" stroke="#fbfffe" stroke-opacity=".84"/>
+ <path d="M-74 1H-52M-63 -5V7M74 1H52M63 -5V7" stroke="#1b947e" opacity=".6"/>
+ </g>
+ <g id="anchor"><circle r="4" fill="#f5fffa" stroke="#49897d"/><circle r="1.5" fill="#348374"/></g>
+</defs>
+<g stroke="currentColor" opacity=".42" stroke-width=".8">
+<path d="M16 178 211 78 406 178 211 248Z" stroke-dasharray="3 6"/>
+<path d="m54 192 129-66 52 27 130-67M57 63l120 62m-66 94 227-117m-158-68 209 107M69 154l114-58 61 31 130-67"/>
+<path d="M104 14v203m215-203v203M211 0v253" stroke-dasharray="2 5"/>
+<path d="M23 131h38l43 22m215-32 46-24h44M8 83h36l60-31M319 183l38 20h42"/>
+</g>
+<g transform="translate(211 167)">
+<use href="#tile" y="14" fill="#29755e" opacity=".13"/>
+<use href="#tile" y="8" fill="#102c37" stroke="#173c42"/>
+<use href="#tile" fill="url(#base)" stroke="#1b4a51"/>
+<use href="#tile" transform="scale(.89)" stroke="#86dac1"/>
+<g stroke="#a1f7cd" stroke-width="2"><path d="M-87 17l5 2m4 2 5 2m4 2 5 2m143-6 11-6"/></g>
+<use href="#slab" y="-36" opacity=".85"/><use href="#slab" y="-72" opacity=".9"/>
+<use href="#slab" y="-108"/>
+<g transform="matrix(.96 .49 -.96 .49 0 -108)" stroke="#124e49" stroke-width="5" stroke-linejoin="round">
+<rect x="-21" y="-7" width="42" height="32" rx="5" fill="#174d48"/>
+<path d="M-13-7V-14a13 13 0 0 1 26 0V-7"/>
+<circle cy="5" r="4" fill="#bbf4d6" stroke="none"/><path d="M0 8v8" stroke="#bbf4d6"/></g>
+</g>
+<use href="#anchor" x="61" y="131"/><use href="#anchor" x="365" y="97"/><use href="#anchor" x="357" y="203"/><use href="#anchor" x="104" y="52"/>
+<path d="M104 59v108m214-108v108M211 114v114" stroke="currentColor" stroke-dasharray="2 4" opacity=".55"/>
+<g fill="currentColor" font-family="monospace" font-size="10" letter-spacing="1.2"><text x="370" y="89">L3</text><text x="364" y="194">L0</text></g>
+</svg>
+</div>
+<div class="meta">
+<div><small>Your role</small>Security policy engineer</div><div><small>Policy engine</small>Open Policy Agent</div><div><small>Language</small>Rego v1</div>
+<a class="primary" href="{{ '/assets/assignments/classified-data/classified-data-lab.zip' | relative_url }}" download><svg aria-hidden="true" class="ico ic-download" viewBox="0 0 24 24"><path d="M12 3v12m-5-5 5 5 5-5M4 16v4h16v-4"/></svg> Lab files</a>
+</div>
+<section class="card section mission" id="brief">
+<h2><svg aria-hidden="true" class="ico ic-flag" viewBox="0 0 24 24"><path d="M5 21V4q3-2 7 0t7 0v10q-3 2-7 0t-7 0"/></svg>Your mission</h2>
+<p>This morning, a reviewer at <strong>Northstar Research Institute</strong> approved a summary of sensor readings for publication. An hour later, someone changed the underlying dataset. Can the team still publish the summary under the original approval?</p>
+<p>Complete the five Rego files in <code>policies/</code> to control who can read, change and combine research data. Then test whether the release process protects classified readings while letting approved summaries through.</p>
+<details class="case"><summary><svg aria-hidden="true" class="ico ic-case" viewBox="0 0 24 24"><path d="M3 8V6h6l2 2h10v12H3zM3 11h18"/></svg>The real incident behind this case<svg aria-hidden="true" class="ico ic-chevron" viewBox="0 0 24 24"><path d="m6 9 6 6 6-6"/></svg></summary><p>In 2023, a spreadsheet published in response to a request for statistics exposed personal details of 9,483 police officers and staff through hidden data. Read the <a href="https://ico.org.uk/about-the-ico/media-centre/news-and-blogs/2024/10/what-price-privacy-poor-psni-procedures-culminate-in-750k-fine/">UK regulator’s findings</a>. Northstar and its publication workflow are fictional.</p></details>
+</section>
+<section class="card section" id="start"><h2><svg aria-hidden="true" class="ico ic-terminal" viewBox="0 0 24 24"><path d="M4 4h16q2 0 2 2v12q0 2-2 2H4q-2 0-2-2V6q0-2 2-2Zm3 5 3 3-3 3m6 0h4"/></svg>Environment setup</h2>
+<p>Use <a href="https://docs.docker.com/compose/install/">Docker with Compose v2 <svg aria-hidden="true" class="ico ic-arrow" viewBox="0 0 24 24"><path d="M5 19 19 5M6 5h13v13"/></svg></a> in Linux container mode, a browser and a text editor. The first build needs internet access.</p>
+<details class="drawer"><summary>Start the lab <svg aria-hidden="true" class="ico ic-chevron" viewBox="0 0 24 24"><path d="m6 9 6 6 6-6"/></svg></summary>
+<p>Extract the lab files and open a terminal beside <code>compose.yaml</code>. If you received a scenario code, create a local <code>.env</code> file with <code>LAB_SEED=23</code> and replace 23 with your code. Otherwise keep the default. D001–D016 have stable labels. Later datasets vary by scenario.</p>
+<div class="cmd"><div><span>Docker Compose</span><button type="button" class="copybtn"><svg aria-hidden="true" class="ico ic-copy" viewBox="0 0 24 24"><path d="M9 9h12v12H9zM5 15H3V3h12v2"/></svg><span>Copy</span></button></div><pre tabindex="0"><code>docker compose up -d --build
+docker compose exec app python tests/smoke.py</code></pre></div>
+<p>Open <a href="http://127.0.0.1:8093/" target="_blank" rel="noopener">Northstar on port 8093 <svg aria-hidden="true" class="ico ic-arrow" viewBox="0 0 24 24"><path d="M5 19 19 5M6 5h13v13"/></svg></a>. The starter permits a small set of public reads. The application asks Open Policy Agent (OPA) for a decision before it changes anything.</p></details>
+<details class="drawer"><summary>Test and reload your policies <svg aria-hidden="true" class="ico ic-chevron" viewBox="0 0 24 24"><path d="m6 9 6 6 6-6"/></svg></summary>
+<p>Use the <a href="https://www.openpolicyagent.org/docs/policy-language">Rego v1 reference <svg aria-hidden="true" class="ico ic-arrow" viewBox="0 0 24 24"><path d="M5 19 19 5M6 5h13v13"/></svg></a>. After each change, run the tests, restart OPA and check the logs. A syntax error can stop OPA. The app returns 503 if it cannot obtain a valid decision.</p>
+<div class="cmd"><div><span>Docker Compose</span><button type="button" class="copybtn"><svg aria-hidden="true" class="ico ic-copy" viewBox="0 0 24 24"><path d="M9 9h12v12H9zM5 15H3V3h12v2"/></svg><span>Copy</span></button></div><pre tabindex="0"><code>docker compose run --rm opa test /policies /tests -v
+docker compose restart opa
+docker compose logs opa</code></pre></div>
+<p>Stop the lab with <code>docker compose down</code>.</p></details>
+<div class="notice"><svg aria-hidden="true" class="ico ic-clock" viewBox="0 0 24 24"><path d="M3 11a9 9 0 1 1 2 7M3 5v6h6m3-4v5l4 2"/></svg><span><strong>Before you reset</strong> &nbsp; Both Reset and the smoke test erase changes to the simulation.</span></div>
+</section>
+<section class="section card dossier">
+<h2><svg aria-hidden="true" class="ico ic-policy" viewBox="0 0 24 24"><path d="m12 2 8 3v6q0 7-8 11-8-4-8-11V5ZM8 11l3 3 5-5"/></svg>Security directive</h2>
+<p>Use Northstar’s rules to predict each decision before you test it.</p>
+<details id="rules" class="file"><summary><span class="tile"><svg aria-hidden="true" class="ico ic-doc" viewBox="0 0 24 24"><path d="M5 2h9l5 5v15H5zM13 3v5h5M9 12h6m-6 4h6"/></svg></span><span><small>Internal directive · CS-03</small>Data handling and release</span><svg aria-hidden="true" class="ico ic-chevron" viewBox="0 0 24 24"><path d="m6 9 6 6 6-6"/></svg></summary>
+<div class="paper"><div class="letter"><div>Northstar Research Institute<small>Information Security Office</small></div><span>Internal</span></div>
+<h3>Authority and labels</h3>
+<p>Each label combines a level (0 Public, 1 Confidential, 2 Secret, 3 Top secret) with a set of compartments drawn from SPACE, ENERGY, BIO and AI. A dominates B when A’s level is at least B’s level and A includes every compartment of B. Compartment order has no meaning.</p>
+<p>A person’s maximum clearance bounds their active session. Require an enabled account, matching actor and epoch (session generation), an active label dominated by the maximum, and a day strictly before <code>until</code>. Use current directory grants on every action. Each project listed on each object must grant the requested operation. Roles by themselves confer no rights.</p>
+<div class="scroll" tabindex="0"><table><thead><tr><th>Operation</th><th>Additional conditions</th></tr></thead><tbody>
+<tr><td>Read</td><td>The active label dominates the resource.</td></tr>
+<tr><td>Append</td><td>The dataset dominates the active label. Add a value without returning earlier readings. This blind write can go above the user’s maximum.</td></tr>
+<tr><td>Write</td><td>The active label and dataset label are equal. Replace the last reading. A write grant is sufficient for this operation.</td></tr>
+<tr><td>Derive</td><td>A trusted batch service accepts 2–4 distinct sources within the caller’s maximum clearance. It requires derive rights and returns only metadata. Label the new report with the least label dominating every source and the active session. Its project list includes all source projects. Reading the result is a separate decision.</td></tr>
+</tbody></table></div>
+<p>Reports are immutable snapshots. A report can be a source for another report. Its stored label and projects already include its ancestors. Only datasets accept append, write or release requests.</p>
+<h3>Release protocol</h3>
+<p>At every stage require read access as well as the operation’s own grant. Only datasets above level 0 with at least ten readings are eligible. Only one release per dataset is permitted. The trusted <code>mean-v1</code> transform publishes the source ID and the average rounded to a multiple of five. This classroom rule provides no formal privacy guarantee.</p>
+<ul>
+<li><b>Request.</b> Start with a null ticket. The server records the source ID, requester, day and an opaque binding to the source revision and transformed output.</li>
+<li><b>Approve.</b> A different person checks the request on the same day. Both approval fields must still be null. The source and binding must still match. The server records the approver and approved binding.</li>
+<li><b>Publish.</b> A third person with the Officer role checks the same source, day and both bindings again. All three people must be distinct. Reject a stale approval even when the displayed average would stay the same.</li>
+</ul>
+<p>The service supplies the directory, project lists, eligibility, bindings and ticket history. The policy validates the decision input. Deny unknown operations, missing or mistyped required fields, impossible labels, empty project lists and invalid sessions.</p>
+<details class="contract" id="contract"><summary>Input and decision contract<svg aria-hidden="true" class="ico ic-chevron" viewBox="0 0 24 24"><path d="m6 9 6 6 6-6"/></svg></summary>
+<p>Use the inspector’s Input tab for concrete JSON. Positive integer fields are day, until, epoch and rev. IDs and bindings are nonempty strings. Enabled, eligible and used are booleans. Label objects contain exactly level and cats. Levels are integers from 0 to 3. Cats and projects are arrays without duplicates. Parents is an array of IDs, empty on datasets.</p>
+<p>Valid projects are Orbit, Volt, Helix and Vector. Roles are Researcher, Analyst, Lead, Officer, Contractor and Auditor. Grants map project names to arrays of operation names. A missing project grant gives no rights. Request, approve and publish use the server’s <code>release</code> object. Approval fields refer to <code>approver</code> and <code>approved_binding</code>.</p>
+<p>Keep the entry point <code>data.northstar.decision</code>. Always return an object with boolean <code>allow</code>. On authorized derive include <code>label</code> with the level and alphabetically sorted, unique cats. Other single-resource operations require exactly one object.</p></details></div></details>
+<details class="file" id="compare"><summary><span class="tile"><svg aria-hidden="true" class="ico ic-layers" viewBox="0 0 24 24"><path d="m12 3 10 5-10 5L2 8Zm-10 9 10 5 10-5M2 16l10 5 10-5"/></svg></span><span><small>Interactive reference</small>Compare two labels</span><svg aria-hidden="true" class="ico ic-chevron" viewBox="0 0 24 24"><path d="m6 9 6 6 6-6"/></svg></summary>
+<div class="compare-body"><p>Change either level or the selected compartments to see how the labels relate. Project grants and session validity are separate checks.</p>
+<form><div class="pair"><fieldset id="label-A"><legend>Label A</legend><select aria-label="Level of label A"><option value="0" >0 · Public</option><option value="1" >1 · Confidential</option><option value="2" selected>2 · Secret</option><option value="3" >3 · Top secret</option></select><div><label><input type="checkbox" value="SPACE" checked>SPACE</label><label><input type="checkbox" value="ENERGY" >ENERGY</label><label><input type="checkbox" value="BIO" >BIO</label><label><input type="checkbox" value="AI" >AI</label></div></fieldset><fieldset id="label-B"><legend>Label B</legend><select aria-label="Level of label B"><option value="0" >0 · Public</option><option value="1" selected>1 · Confidential</option><option value="2" >2 · Secret</option><option value="3" >3 · Top secret</option></select><div><label><input type="checkbox" value="SPACE" >SPACE</label><label><input type="checkbox" value="ENERGY" >ENERGY</label><label><input type="checkbox" value="BIO" checked>BIO</label><label><input type="checkbox" value="AI" >AI</label></div></fieldset></div>
+<div class="out"><output aria-live="polite" id="relation"></output><button type="reset">Reset</button></div></form></div></details>
+</section>
+<div class="task-head" id="tasks"><h2>Lab tasks</h2><button id="expand" type="button">Expand all</button></div>
+<details class="task card" id="task-1" open>
+<summary><span class="tile"><svg aria-hidden="true" class="ico ic-find" viewBox="0 0 24 24"><path d="M18 10.5a7.5 7.5 0 1 1-15 0 7.5 7.5 0 1 1 15 0ZM16 16l5 5M8 10.5h5m-2.5-2.5v5"/></svg></span><span><small>Investigation</small>Trace the first decision</span><svg aria-hidden="true" class="ico ic-chevron" viewBox="0 0 24 24"><path d="m6 9 6 6 6-6"/></svg></summary>
+<div class="taskbody"><p>As Iris, start at Public with no compartments. Compare D001 with D009. In the inspector, find the person’s maximum, the active label and the grant for Orbit. Predict which combination of level and compartments would let Iris read D009 under the directive. Test that prediction after implementing access control.</p>
+<details class="hint"><summary><svg aria-hidden="true" class="ico ic-hint" viewBox="0 0 24 24"><path d="M9 18c0-4-4-4-4-9a7 7 0 1 1 14 0c0 5-4 5-4 9ZM10 22h4"/></svg>Hint<span>Session controls</span><svg aria-hidden="true" class="ico ic-chevron" viewBox="0 0 24 24"><path d="m6 9 6 6 6-6"/></svg></summary><div>Choose a level and compartments separately. Changing either or switching identity opens a fresh session on the next action. The simulator lets you select an invalid combination so you can test rejection.</div></details>
+</div></details><details class="task card" id="task-2">
+<summary><span class="tile"><svg aria-hidden="true" class="ico ic-lock" viewBox="0 0 24 24"><path d="M6 10h12q2 0 2 2v7q0 2-2 2H6q-2 0-2-2v-7q0-2 2-2Zm1 0V7a5 5 0 0 1 10 0v3m-5 4v3"/></svg></span><span><small>Access control</small>Implement read, append and write</span><svg aria-hidden="true" class="ico ic-chevron" viewBox="0 0 24 24"><path d="m6 9 6 6 6-6"/></svg></summary>
+<div class="taskbody"><p>Implement label and session validation, then read, append and write. Construct two labels with the same level where neither dominates the other. Show a successful blind append, a denied read on the same dataset and a legitimate edit. Check that a rejected operation left the readings unchanged.</p>
+<details class="hint"><summary><svg aria-hidden="true" class="ico ic-hint" viewBox="0 0 24 24"><path d="M9 18c0-4-4-4-4-9a7 7 0 1 1 14 0c0 5-4 5-4 9ZM10 22h4"/></svg>Hint<span>Direction of flow</span><svg aria-hidden="true" class="ico ic-chevron" viewBox="0 0 24 24"><path d="m6 9 6 6 6-6"/></svg></summary><div>Compare the direction of information flow for each operation. Use an authorized session to check the revision and the last reading after the experiment.</div></details>
+</div></details><details class="task card" id="task-3">
+<summary><span class="tile"><svg aria-hidden="true" class="ico ic-flow" viewBox="0 0 24 24"><path d="M3 3h6v5H3zM15 3h6v5h-6zM9 16h6v5H9zM6 8v4h12V8m-6 4v4"/></svg></span><span><small>Information flow</small>Follow the data through two reports</span><svg aria-hidden="true" class="ico ic-chevron" viewBox="0 0 24 24"><path d="m6 9 6 6 6-6"/></svg></summary>
+<div class="taskbody"><p>Implement derive. Use at least one source from D017–D080. Create a report from different projects, then use that report in a second derivation. Verify both labels and the inherited project lists. Find a session that can submit a batch job but cannot read its result.</p>
+<details class="hint"><summary><svg aria-hidden="true" class="ico ic-hint" viewBox="0 0 24 24"><path d="M9 18c0-4-4-4-4-9a7 7 0 1 1 14 0c0 5-4 5-4 9ZM10 22h4"/></svg>Hint<span>Source selection</span><svg aria-hidden="true" class="ico ic-chevron" viewBox="0 0 24 24"><path d="m6 9 6 6 6-6"/></svg></summary><div>Select Derive report before selecting multiple rows. Use Output to find the new report ID. Search for that ID in the catalog. Try permuting the same sources.</div></details>
+</div></details><details class="task card" id="task-4">
+<summary><span class="tile"><svg aria-hidden="true" class="ico ic-release" viewBox="0 0 24 24"><path d="M13 21H5a2 2 0 0 1-2-2V5q0-2 2-2h7l5 5v3m-6-8v6h6M7 13h4m-4 4h2m4 0 3 3 6-7"/></svg></span><span><small>Controlled release</small>Resolve the opening incident</span><svg aria-hidden="true" class="ico ic-chevron" viewBox="0 0 24 24"><path d="m6 9 6 6 6-6"/></svg></summary>
+<div class="taskbody"><p>Implement request, approve and publish. Reproduce the stale approval using a real edit after approval. Demonstrate rejection and recover with a fresh request. Verify the contents of the public summary and confirm that the original dataset keeps its label.</p>
+<details class="hint"><summary><svg aria-hidden="true" class="ico ic-hint" viewBox="0 0 24 24"><path d="M9 18c0-4-4-4-4-9a7 7 0 1 1 14 0c0 5-4 5-4 9ZM10 22h4"/></svg>Hint<span>Reviewing tickets</span><svg aria-hidden="true" class="ico ic-chevron" viewBox="0 0 24 24"><path d="m6 9 6 6 6-6"/></svg></summary><div>Open Clearance to inspect grants. Select Approve or Publish to choose a ticket. The Input tab shows what was true immediately before that action.</div></details>
+</div></details><details class="task card" id="task-5">
+<summary><span class="tile"><svg aria-hidden="true" class="ico ic-clock" viewBox="0 0 24 24"><path d="M3 11a9 9 0 1 1 2 7M3 5v6h6m3-4v5l4 2"/></svg></span><span><small>Change of authority</small>Keep yesterday’s session open</span><svg aria-hidden="true" class="ico ic-chevron" viewBox="0 0 24 24"><path d="m6 9 6 6 6-6"/></svg></summary>
+<div class="taskbody"><p>Use Advance day to test four changes separately. Iris’s session generation changes, Jin’s contract expires, Leo is disabled and Noah loses Volt permissions. Check an operation that should still work. Include a report that depends on Volt.</p>
+<details class="hint"><summary><svg aria-hidden="true" class="ico ic-hint" viewBox="0 0 24 24"><path d="M9 18c0-4-4-4-4-9a7 7 0 1 1 14 0c0 5-4 5-4 9ZM10 22h4"/></svg>Hint<span>Reusing a session</span><svg aria-hidden="true" class="ico ic-chevron" viewBox="0 0 24 24"><path d="m6 9 6 6 6-6"/></svg></summary><div>Repeat an operation without changing the identity, level or compartments. Reset between experiments or reuse different session IDs through the API. A new session repairs only some failures.</div></details>
+</div></details><details class="task card" id="task-6">
+<summary><span class="tile"><svg aria-hidden="true" class="ico ic-test" viewBox="0 0 24 24"><path d="M9 5h12m-12 7h12M9 19h12M2 5l1.5 1.5L6 3m-4 9 1.5 1.5L6 10m-4 9 1.5 1.5L6 17"/></svg></span><span><small>Verification</small>Prove the policy survives changes</span><svg aria-hidden="true" class="ico ic-chevron" viewBox="0 0 24 24"><path d="m6 9 6 6 6-6"/></svg></summary>
+<div class="taskbody"><p>Write <a href="https://www.openpolicyagent.org/docs/policy-testing">Rego tests</a> covering all seven operations, malformed input and expired authority. Include a generated comparison across all four levels and at least two different compartment sets, using expected outcomes independent of your policy helpers. Add a repeatable HTTP test for the report chain, stale ticket and day change. Test both successful and rejected operations.</p>
+<details class="hint"><summary><svg aria-hidden="true" class="ico ic-hint" viewBox="0 0 24 24"><path d="M9 18c0-4-4-4-4-9a7 7 0 1 1 14 0c0 5-4 5-4 9ZM10 22h4"/></svg>Hint<span>Testing your tests</span><svg aria-hidden="true" class="ico ic-chevron" viewBox="0 0 24 24"><path d="m6 9 6 6 6-6"/></svg></summary><div>Make one temporary mistake in a rule and run your tests. Identify the test that caught it. Restore the correct rule. Keep this experiment out of your submitted policies.<div class="cmd"><div><span>Run policy tests</span><button type="button" class="copybtn"><svg aria-hidden="true" class="ico ic-copy" viewBox="0 0 24 24"><path d="M9 9h12v12H9zM5 15H3V3h12v2"/></svg><span>Copy</span></button></div><pre tabindex="0"><code>docker compose run --rm opa test /policies /tests -v</code></pre></div></div></details>
+</div></details>
+<details id="api" class="card file"><summary><span class="tile"><svg aria-hidden="true" class="ico ic-code" viewBox="0 0 24 24"><path d="m7 7-5 5 5 5m10-10 5 5-5 5M14 4l-4 16"/></svg></span><span><small>Requests and responses</small>HTTP reference</span><svg aria-hidden="true" class="ico ic-chevron" viewBox="0 0 24 24"><path d="m6 9 6 6 6-6"/></svg></summary><div class="api"><p>Use the base URL <code>http://127.0.0.1:8093/api</code>. Send JSON for each POST. Examples below use Bash. For a different shell you can ask a chatbot to translate the commands.</p>
+<div class="cmd"><div><span>Bash / Start a session</span><button type="button" class="copybtn"><svg aria-hidden="true" class="ico ic-copy" viewBox="0 0 24 24"><path d="M9 9h12v12H9zM5 15H3V3h12v2"/></svg><span>Copy</span></button></div><pre tabindex="0"><code>curl -s http://127.0.0.1:8093/api/state
+curl -s http://127.0.0.1:8093/api/session -H 'Content-Type: application/json' -d '{"actor":"Iris","level":0,"cats":[]}'</code></pre></div>
+<p>Replace SID with the returned session ID.</p>
+<div class="cmd"><div><span>Bash / Read a dataset</span><button type="button" class="copybtn"><svg aria-hidden="true" class="ico ic-copy" viewBox="0 0 24 24"><path d="M9 9h12v12H9zM5 15H3V3h12v2"/></svg><span>Copy</span></button></div><pre tabindex="0"><code>curl -s http://127.0.0.1:8093/api/run -H 'Content-Type: application/json' -d '{"sid":"SID","action":"read","ids":["D001"]}'</code></pre></div>
+<p>For append and write include an integer <code>value</code> from 0 to 100. For derive use two to four IDs. For request use one dataset ID. For approve and publish replace ids with <code>"ticket":"T001"</code>. POST an empty object to <code>/control/advance</code> or <code>/control/reset</code>.</p>
+<p>200 indicates success, 403 policy denial, 401 an unknown session, 422 an invalid command and 503 an unavailable policy decision. The identity selector and visible metadata are simulation controls. Only readings and changes are protected.</p></div></details>
+<section id="submit" class="card section"><h2><svg aria-hidden="true" class="ico ic-box" viewBox="0 0 24 24"><path d="m3 7 9-5 9 5v10l-9 5-9-5zM3 7l9 5 9-5m-9 5v10M7.5 4.5l9 5"/></svg>What to submit</h2>
+<ul><li>Your five policy files and <code>tests/*_test.rego</code>.</li><li>A repeatable HTTP test script.</li><li>A note of up to 200 words with your scenario code, run commands, one unexpected decision and one bug your tests detected.</li></ul>
+<p>Keep the original app and Compose setup unchanged. The checks use fresh data and different identities.</p>
+<div class="notice"><svg aria-hidden="true" class="ico ic-lock" viewBox="0 0 24 24"><path d="M6 10h12q2 0 2 2v7q0 2-2 2H6q-2 0-2-2v-7q0-2 2-2Zm1 0V7a5 5 0 0 1 10 0v3m-5 4v3"/></svg><span>Submit only the listed files. Leave out local environment files, machine paths and browser profiles.</span></div>
+</section>
+<div class="end"><a href="{{ '/laboratory/' | relative_url }}"><svg aria-hidden="true" class="ico ic-back" viewBox="0 0 24 24"><path d="M20 12H4m7-7-7 7 7 7"/></svg> Course laboratories</a><a href="#brief">Back to mission ↑</a></div>
+</main>
+<script src="{{ '/assets/assignments/classified-data/page.js' | relative_url }}" defer></script>
+</body></html>
