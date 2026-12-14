@@ -70,7 +70,14 @@
 - after_session: '24'
   type: assignment
   category: Assignment
-  title: Assignment
+  title: 'Assignment 3 — Released'
+  date: '2026-12-15'
+  material_url: /assets/assignments/Computer_Security_ASG3.pdf
+- type: assignment
+  category: Assignment
+  title: Assignment 3
+  due: '2026-12-25'
+  material_url: /assets/assignments/Computer_Security_ASG3.pdf
 - after_session: '28'
   type: assignment
   category: Hands-on
@@ -78,7 +85,14 @@
 - after_session: '31'
   type: assignment
   category: Assignment
-  title: Assignment
+  title: 'Assignment 4 — Released'
+  date: '2026-12-15'
+  material_url: /assets/assignments/Computer_Security_ASG4.pdf
+- type: assignment
+  category: Assignment
+  title: Assignment 4
+  due: '2026-12-25'
+  material_url: /assets/assignments/Computer_Security_ASG4.pdf
 - after_session: '33'
   type: assignment
   category: Hands-on
