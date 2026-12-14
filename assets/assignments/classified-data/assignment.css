@@ -88,6 +88,8 @@ table{border-collapse:collapse;text-align:left;width:100%;background:var(--surfa
 th,td{padding:13px 17px;vertical-align:top}
 th{background:var(--tint);color:var(--green)}
 td{border-top:1px solid var(--line)}
+.paper table{overflow-wrap:normal;word-break:normal}
+.paper :is(th,td):first-child{width:1%;white-space:nowrap}
 td:first-child{font-weight:650;color:var(--ink)}
 .contract{padding-inline:16px}
 .api p:first-child,.compare-body p:first-child{margin-top:0}

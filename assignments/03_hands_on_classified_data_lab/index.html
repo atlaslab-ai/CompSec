@@ -76,7 +76,8 @@ permalink: /assignments/03_hands_on_classified_data_lab/
 <section class="card section" id="start"><h2><svg aria-hidden="true" class="ico ic-terminal" viewBox="0 0 24 24"><path d="M4 4h16q2 0 2 2v12q0 2-2 2H4q-2 0-2-2V6q0-2 2-2Zm3 5 3 3-3 3m6 0h4"/></svg>Environment setup</h2>
 <p>Use <a href="https://docs.docker.com/compose/install/">Docker with Compose v2 <svg aria-hidden="true" class="ico ic-arrow" viewBox="0 0 24 24"><path d="M5 19 19 5M6 5h13v13"/></svg></a> in Linux container mode, a browser and a text editor. The first build needs internet access.</p>
 <details class="drawer"><summary>Start the lab <svg aria-hidden="true" class="ico ic-chevron" viewBox="0 0 24 24"><path d="m6 9 6 6 6-6"/></svg></summary>
-<p>Extract the lab files and open a terminal beside <code>compose.yaml</code>. If you received a scenario code, create a local <code>.env</code> file with <code>LAB_SEED=23</code> and replace 23 with your code. Otherwise keep the default. D001–D016 have stable labels. Later datasets vary by scenario.</p>
+<p>Extract the lab files. Next to <code>compose.yaml</code>, create a file named <code>.env</code>. Set <code>LAB_SEED</code> to the <strong>last two digits of your student ID</strong>. If your ID ends in 07, write <code>LAB_SEED=07</code>. The dashboard will show <strong>Scenario 7</strong>.</p>
+<p>Open a terminal in that folder and run the commands below. D001–D016 have stable labels. Later datasets vary by scenario.</p>
 <div class="cmd"><div><span>Docker Compose</span><button type="button" class="copybtn"><svg aria-hidden="true" class="ico ic-copy" viewBox="0 0 24 24"><path d="M9 9h12v12H9zM5 15H3V3h12v2"/></svg><span>Copy</span></button></div><pre tabindex="0"><code>docker compose up -d --build
 docker compose exec app python tests/smoke.py</code></pre></div>
 <p>Open <a href="http://127.0.0.1:8093/" target="_blank" rel="noopener">Northstar on port 8093 <svg aria-hidden="true" class="ico ic-arrow" viewBox="0 0 24 24"><path d="M5 19 19 5M6 5h13v13"/></svg></a>. The starter permits a small set of public reads. The application asks Open Policy Agent (OPA) for a decision before it changes anything.</p></details>
@@ -120,7 +121,7 @@ docker compose logs opa</code></pre></div>
 <form><div class="pair"><fieldset id="label-A"><legend>Label A</legend><select aria-label="Level of label A"><option value="0" >0 · Public</option><option value="1" >1 · Confidential</option><option value="2" selected>2 · Secret</option><option value="3" >3 · Top secret</option></select><div><label><input type="checkbox" value="SPACE" checked>SPACE</label><label><input type="checkbox" value="ENERGY" >ENERGY</label><label><input type="checkbox" value="BIO" >BIO</label><label><input type="checkbox" value="AI" >AI</label></div></fieldset><fieldset id="label-B"><legend>Label B</legend><select aria-label="Level of label B"><option value="0" >0 · Public</option><option value="1" selected>1 · Confidential</option><option value="2" >2 · Secret</option><option value="3" >3 · Top secret</option></select><div><label><input type="checkbox" value="SPACE" >SPACE</label><label><input type="checkbox" value="ENERGY" >ENERGY</label><label><input type="checkbox" value="BIO" checked>BIO</label><label><input type="checkbox" value="AI" >AI</label></div></fieldset></div>
 <div class="out"><output aria-live="polite" id="relation"></output><button type="reset">Reset</button></div></form></div></details>
 </section>
-<div class="task-head" id="tasks"><h2>Lab tasks</h2><button id="expand" type="button">Expand all</button></div>
+<p>Save the <a href="#submit">required screenshots</a> before resetting the lab.</p><div class="task-head" id="tasks"><h2>Lab tasks</h2><button id="expand" type="button">Expand all</button></div>
 <details class="task card" id="task-1" open>
 <summary><span class="tile"><svg aria-hidden="true" class="ico ic-find" viewBox="0 0 24 24"><path d="M18 10.5a7.5 7.5 0 1 1-15 0 7.5 7.5 0 1 1 15 0ZM16 16l5 5M8 10.5h5m-2.5-2.5v5"/></svg></span><span><small>Investigation</small>Trace the first decision</span><svg aria-hidden="true" class="ico ic-chevron" viewBox="0 0 24 24"><path d="m6 9 6 6 6-6"/></svg></summary>
 <div class="taskbody"><p>As Iris, start at Public with no compartments. Compare D001 with D009. In the inspector, find the person’s maximum, the active label and the grant for Orbit. Predict which combination of level and compartments would let Iris read D009 under the directive. Test that prediction after implementing access control.</p>
@@ -154,9 +155,11 @@ curl -s http://127.0.0.1:8093/api/session -H 'Content-Type: application/json' -d
 <p>For append and write include an integer <code>value</code> from 0 to 100. For derive use two to four IDs. For request use one dataset ID. For approve and publish replace ids with <code>"ticket":"T001"</code>. POST an empty object to <code>/control/advance</code> or <code>/control/reset</code>.</p>
 <p>200 indicates success, 403 policy denial, 401 an unknown session, 422 an invalid command and 503 an unavailable policy decision. The identity selector and visible metadata are simulation controls. Only readings and changes are protected.</p></div></details>
 <section id="submit" class="card section"><h2><svg aria-hidden="true" class="ico ic-box" viewBox="0 0 24 24"><path d="m3 7 9-5 9 5v10l-9 5-9-5zM3 7l9 5 9-5m-9 5v10M7.5 4.5l9 5"/></svg>What to submit</h2>
-<ul><li>Your five policy files and <code>tests/*_test.rego</code>.</li><li>A repeatable HTTP test script.</li><li>A note of up to 200 words with your scenario code, run commands, one unexpected decision and one bug your tests detected.</li></ul>
-<p>Keep the original app and Compose setup unchanged. The checks use fresh data and different identities.</p>
-<div class="notice"><svg aria-hidden="true" class="ico ic-lock" viewBox="0 0 24 24"><path d="M6 10h12q2 0 2 2v7q0 2-2 2H6q-2 0-2-2v-7q0-2 2-2Zm1 0V7a5 5 0 0 1 10 0v3m-5 4v3"/></svg><span>Submit only the listed files. Leave out local environment files, machine paths and browser profiles.</span></div>
+<ul>
+<li><strong>Code.</strong> Submit your five policy files, Rego tests and HTTP test script. Include the commands needed to run your tests.</li>
+<li><strong>Report.</strong> Include your scenario code and screenshots showing an allowed and a denied action, a rejected release after the data changed, and the final test results.</li>
+</ul>
+<p>Caption each screenshot with what you tested and why the result matters.</p>
 </section>
 <div class="end"><a href="{{ '/laboratory/' | relative_url }}"><svg aria-hidden="true" class="ico ic-back" viewBox="0 0 24 24"><path d="M20 12H4m7-7-7 7 7 7"/></svg> Course laboratories</a><a href="#brief">Back to mission ↑</a></div>
 </main>
