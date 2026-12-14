@@ -59,7 +59,14 @@
 - after_session: '20'
   type: assignment
   category: Hands-on
-  title: Hands-on
+  title: 'Hands-on 03: The Classified Data Lab — Released'
+  date: '2026-12-14'
+  material_url: /assignments/03_hands_on_classified_data_lab/
+- type: assignment
+  category: Hands-on
+  title: 'Hands-on 03: The Classified Data Lab'
+  due: '2026-12-25'
+  material_url: /assignments/03_hands_on_classified_data_lab/
 - after_session: '24'
   type: assignment
   category: Assignment
